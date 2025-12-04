@@ -1,0 +1,60 @@
+extends template
+
+block variables
+    - var title = 'Таблица'
+    include ../components/mixin.pug
+    include ../components/data.pug
+
+block nav
+  .menu 
+    +createMenu(dictMenu, 'Таблица')
+
+  .search
+    p.search__title= title
+    .search__controls
+      input.search__input(type="text", id="search", name="search", placeholder="Поиск по сайту")
+      input.search__button(type="submit", value="Найти", id="button")
+
+block content
+    .header
+        h1.header__title Сводная таблица рек мира
+
+    .forms
+        +createGrafForm(graphRadioItems, graphCheckboxItems)
+
+        details.forms__filter
+            summary.forms__filter-summary Фильтр
+            form.forms__filter-form 
+                p.forms__filter-paragraph
+                    label.forms__filter-label Название 
+                        input.forms__filter-text(type="text" id="filter_name" name="filter_name")
+                p.forms__filter-paragraph
+                    label.forms__filter-label Страна 
+                        input.forms__filte-textr(type="text" id="filter_country" name="filter_country")
+                p.forms__filter-paragraph
+                    label.forms__filter-label Континент 
+                        input.forms__filter-text(type="text" id="filter_cont" name="filter_cont")
+                p.forms__filter-paragraph
+                    label.forms__filter-label Исток 
+                        input.forms__filter-text(type="text" id="filter_source" name="filter_source")
+                p.forms__filter-paragraph
+                    label.forms__filter-label Длина: от 
+                        input.forms__filter-number(type="number" min="74" max="6650" id="filter_length_min" name="filter_length_min")
+                        |  до 
+                        input.forms__filter-number(type="number" min="74" max="6650" id="filter_length_max" name="filter_length_max")
+                p.forms__filter-paragraph
+                    label.forms__filter-label Площадь бассейна: от 
+                        input.forms__filter-number(type="number" min="8" max="6915" id="filter_square_min" name="filter_square_min")
+                        |  до 
+                        input.forms__filter-number(type="number" min="8" max="6915" id="filter_square_max" name="filter_square_max")
+                p.forms__filter-paragraph
+                    label.forms__filter-label Средний расход воды: от 
+                        input.forms__filter-number(type="number" min="65.8" max="209000" id="filter_rate_min" name="filter_rate_min")
+                        |  до 
+                        input.forms__filter-number(type="number" min="65.8" max="209000" id="filter_rate_max" name="filter_rate_max")
+                button.forms__filter-button(type="submit") Найти
+
+        +createSortForm()
+
+    .table-block
+        +createRatingTable(tableColumns, rivers)

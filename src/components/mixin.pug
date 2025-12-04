@@ -1,0 +1,127 @@
+mixin createMenu(menu, active)
+    each value, key in menu
+        if active == key
+            a.menu__link.menu__link--active(href= value)= key
+        else
+            a.menu__link(href= value)= key
+
+mixin createInfoMenu(menu, active)
+    each value, key in menu
+        if key == 'Информация'
+            a.menu__link.menu__link--active(href= value)= active
+        else
+            a.menu__link(href= value)= key
+
+mixin createGallery(images)
+    each pict in images
+        if pict == 'Kongo.jpg'
+            .gallery__img--big
+                a.gallery__link(href='Kongo.html')
+                    img.gallery__img(src= require("../images/" + pict))
+        else if pict == 'Banner.png'
+            .gallery__img--bottom
+                img.gallery__img(src= require("../images/" + pict))
+        else if pict == 'Amur.jpg'
+            .gallery__img--small-top
+                img.gallery__img(src= require("../images/" + pict))
+        else
+            .gallery__img--small-bottom
+                img.gallery__img(src= require("../images/" + pict))
+
+mixin createList(items, type)
+  if type === 'ol'
+    ol.content__list
+      each item in items
+        li.content__item= item
+  else
+    ul.content__list
+      each item in items
+        li.content__item= item
+
+
+mixin createGrafForm(radioList, checkList)
+  .forms__graf
+    details.forms__graf-details
+      summary.forms__graf-summary График
+
+      form.forms__graf-form 
+        p.forms__category-name Значение по оси OX
+        each item in radioList
+            input.forms__graf-input.forms__graf-input--radio(type="radio", name="graf", id= item.name )
+            label.forms__graf-label(for= item.name) #{item.text}
+            br
+      br
+
+      form.forms__graf-form 
+        p.forms__category-name Значение по оси OY
+        each item in checkList
+            input.forms__graf-input.forms__graf-input--checkbox(type="checkbox", name= "graph", id= item.name)
+            label.forms__graf-label(for= item.name) #{item.text}
+            br
+
+      br
+
+      input.forms__graf-button(type= "submit" value= "Построить")
+
+mixin createSortForm()
+    .forms__sort
+    details.forms__sort-details
+        summary.forms__sort-summary Сортировка
+        form.forms__sort-form
+        - for (var i = 1; i <= 3; i++)
+            p.forms__sort-paragraph
+            label.forms__sort-label #{i}. 
+                select.forms__sort-select(name="sort" + i)
+                    each option, index in sortOptions
+                        if index === 7
+                            option.forms__sort-option.forms__sort-option--selected(value=index selected)= option
+                        else
+                            option.forms__sort-option(value=index)= option
+                |  по  
+                select.forms__sort-select(name="order" + i)
+                    each option, index in orderOptions
+                        option.forms__sort-option(value=index)= option
+        br
+        br
+        input.forms__sort-button(type="submit" value="Сортировать")
+
+mixin createRatingTable(columns, table)
+    table.table-block__table
+        thead.table-block__header
+            tr.table-block__header-row
+                th.table-block__category №
+                each header in columns
+                    th.table-block__category= header
+        tbody.table-block__body
+            each river, index in table
+                tr.table-block__body-row
+                    td.table-block__cell= index + 1
+                    td.table-block__cell= river.name
+                    td.table-block__cell= river.continent
+                    td.table-block__cell= river.country
+                    td.table-block__cell= river.source
+                    td.table-block__cell= river.lengthKm
+                    td.table-block__cell= river.basinArea
+                    td.table-block__cell= river.discharge
+
+
+mixin createRiverCard(imgFile, imgAlt, title, text)
+    .main__card
+        img.main__card-img(src= require("../images/" + imgFile) alt= imgAlt)
+        p.main__card-text.main__card-text--title= title
+        p.main__card-text= text
+
+
+mixin createCardColumn(cards)
+    each card in cards
+        +createRiverCard(card.img.file, card.img.alt, card.title, card.text)
+
+mixin createSummaryCard(summary)
+    .main__summary-card
+        each item in summary
+            h2.main__summary-header= item.header
+            p.main__summary-text.main__summary-text--left= item.leftText
+            img.main__summary-img(src= require("../images/" + item.img.file) alt= item.img.alt)
+            p.main__summary-text.main__summary-text--right= item.rightText
+                br
+                a.main__summary-link(href= item.linkHref)= item.linkText

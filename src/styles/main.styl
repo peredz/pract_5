@@ -1,0 +1,378 @@
+back(size)
+    background-color #f1f1f1
+    box-shadow 4px 5px 10px rgba(0, 0, 0, 0.4)
+    padding: size + "%"
+    margin 0 0 1% 0
+
+setArea(rStart, rEnd, cStart, cEnd)
+    grid-area rStart/cStart/rEnd/cEnd
+
+*
+  font-family Arial 
+
+bgColor = rgb(77, 171, 245)
+darkBg = rgb(23, 105, 175)
+titleColor = #f8f8f8
+
+body
+    background-image url("../images/back.jpg")
+    background-attachment fixed
+    background-repeat no-repeat
+    background-size cover
+
+.menu
+    display grid
+    width 100%
+    grid-template-columns repeat(4, 125px)
+    justify-content end
+    text-align center
+
+    &__link
+        display inline-block
+        color colorText
+        text-decoration: none
+        color black
+        border-radius 5px 5px 0px 0px
+        line-height 2em 
+        padding 5px
+        margin 0px 5px
+
+        &:hover
+        &--active
+            background-color bgColor
+            color titleColor
+
+.search
+    back(0)
+    display grid
+    width 100%
+    height 60px
+    grid-template-columns repeat(2, 240px)
+    justify-content space-between
+    background-color bgColor
+    align-content center
+    
+    &__title
+        color titleColor
+        font-weight bold
+        letter-spacing 2px
+        font-size 25px
+        padding 0px
+        margin 0px 10px
+
+    &__controls
+        display flex
+
+    &__button
+        background-color darkBg
+        font-size 14px 
+        color white
+        border none
+        border-radius 4px
+        margin-left 5px
+
+    &__input
+        text-align center
+
+.gallery
+    back(0)
+    display grid
+    grid-template-columns repeat(9, 1fr)
+    grid-template-rows repeat(9, 1fr)
+    margin 20px auto
+    width 80%
+    height 350px
+
+    &__link
+        width 100%
+
+    &__img
+        width 100%
+        height 100%
+        
+        &--big
+            setArea(1,7,1,7)
+
+        &--small-top
+            setArea(1,4,7,10)
+        
+        &--small-bottom
+            setArea(4,7,7,10)
+        
+        &--bottom
+            setArea(7,10,1,10)
+
+// БЛОК С КАРТИНКАМИ
+.main
+    display flex
+    width 80%
+    margin 2% auto
+    justify-content center    
+    text-align center
+
+    // КАРТОЧКА
+    &__card
+        display flex
+        flex-wrap wrap
+        justify-content center
+        padding 0px
+        width 10vw
+        height 10vw
+        overflow hidden
+
+    &__card-img
+        width 70%;
+        height 70%
+        margin 0px
+        border 2px solid darkBg
+
+    &__card-text
+        font-size 1vw
+        line-height 1vw
+        margin 0px
+        width 60%
+        text-overflow ellipsis
+        overflow hidden
+        white-space nowrap  
+
+        &--title
+            margin 0px
+            font-weight bold
+
+    // КОЛОНКИ
+    &__column-block
+        display flex
+        flex-wrap wrap
+        justify-content center
+        width 12.5%
+
+    &__middle-block
+        display: flex;
+        flex-wrap: wrap;
+        width: 75%;
+        justify-content: space-evenly;
+        overflow: hidden;
+
+    // БЛОК ТЕКСТА С КАРТИНКОЙ
+
+    &__summary-card
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: 0.4fr 1fr 1fr;
+        border: solid thick black;  
+        width: 100%;
+        overflow: hidden;
+        padding: 1%;
+        grid-column-gap: 2%;
+
+    &__summary-img
+        width 100%
+        height 100%
+        setArea(2,4,2,4)
+
+    &__summary-header
+        setArea(1,2,2,4)
+
+    &__summary-text
+        margin: 0px;
+        text-align: justify;
+        font-size: 1.1vw;
+
+        &--left
+            setArea(2,4,1,2)
+
+        &--right
+            setArea(2,4,4,5)
+
+    &__summary-link
+        color: grey;
+
+
+footer
+    back(0)
+    background-color darkBg
+
+    & h4
+        padding 5px
+        color titleColor
+        font weight bold
+        font-style italic
+        letter-spacing 2px
+
+
+// СТРАНИЦА О КАРТИНКЕ
+
+.header
+    &__title
+        text-align center
+        text-size 18
+        color darkBg
+        text-decoration underline
+    
+    &__img
+        display block
+        width 60%
+        margin auto
+
+.content
+    &__title
+        color darkBg
+        text-decoration underline
+        text-size 14
+
+    &__text
+        margin 10px
+        text-size 14
+        line-height 2em
+        text-align justify
+
+        &--sub
+            color grey
+            text-size 12
+            font-style italic
+            text-align center
+
+    &__item
+        line-height 2em
+        text-size 14
+
+    &__img
+        display block
+        width 20%
+        margin auto
+
+// СТРАНИЦА С ТАБЛИЦЕЙ
+
+.forms
+    &__sort-summary
+    &__filter-summary
+    &__graf-summary
+        color darkBg
+        font-size 20px
+        font-weight bold
+
+    &__category-name
+        color bgColor
+        font-size 18px
+        text-decoration underline
+        margin 0px
+
+    &__sort-button
+    &__filter-button
+    &__graf-button
+        background darkBg
+        border-radius 5px
+        color white
+
+.table-block
+    display flex
+    justify-content: center
+    width 100%
+    margin-top 5px
+    &__table
+        back(0)
+        display: block
+        text-align center
+        overflow-x: auto
+        font-size 20px
+    &__cell
+        background bgColor
+        color white
+        padding 5px
+        border solid 2px darkBg
+        
+    
+    &__category
+        background darkBg
+        color white
+        padding 5px
+        border solid 2px darkBg
+
+
+
+// Изменение размеров меню
+@media (max-width: 650px)
+
+    .menu
+        grid-template-columns repeat(2, 125px)
+        justify-content space-evenly
+        margin 5px
+        gap 10px
+
+        &__link
+            border-radius 5px
+
+    .search
+        padding 10px 0px
+        grid-row-gap 10px
+        grid-template-columns repeat(1, 240px)
+        justify-content center
+        justify-items center
+
+    .forms
+        text-align center
+
+// Изменение размеров картинок
+@media (max-width: 900px)
+    .gallery
+        display flex
+        flex-direction column
+        width 80%
+        height auto
+
+    .content
+        &__img
+            width 60%
+
+    .header
+        &__img
+            width 90%
+
+
+// Изменение размеров карточек
+@media (max-width: 1200px)
+    .main
+        flex-direction column
+        align-items center
+
+        &__card
+            width 300px
+            height 300px
+
+        &__column-block
+            &--right
+                width 350px            
+                order 2
+            &--left
+                width 350px            
+                order 1
+
+        &__middle-block
+            flex-direction column
+            order 3
+            align-items center
+            width 100%
+
+        &__card-text
+            font-size 20px 
+            line-height 20px
+            width 100%
+
+        &__summary-card
+            display flex
+            flex-direction column
+            width 90% 
+            align-items center
+
+        &__summary-img
+            width 95%
+            height 95%
+
+        &__summary-text
+            &--left
+            &--right
+                margin 5px
+                font-size 16px
+
+        &__summary-header
+            margin 5px
