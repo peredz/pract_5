@@ -63,27 +63,32 @@ mixin createGrafForm(radioList, checkList)
 
       input.forms__graf-button(type= "submit" value= "Построить")
 
+// Отдельный миксин для создания поля сортировки
+mixin createSortField(i)
+    p.forms__sort-paragraph
+    label.forms__sort-label #{i}. 
+        select.forms__sort-select(name="sort" + i)
+            each option, index in sortOptions
+                if index === 7
+                    option.forms__sort-option.forms__sort-option--selected(value=index selected)= option
+                else
+                    option.forms__sort-option(value=index)= option
+        |  по  
+        select.forms__sort-select(name="order" + i)
+            each option, index in orderOptions
+                option.forms__sort-option(value=index)= option
+
+
 mixin createSortForm()
     .forms__sort
-    details.forms__sort-details
-        summary.forms__sort-summary Сортировка
-        form.forms__sort-form
-        - for (var i = 1; i <= 3; i++)
-            p.forms__sort-paragraph
-            label.forms__sort-label #{i}. 
-                select.forms__sort-select(name="sort" + i)
-                    each option, index in sortOptions
-                        if index === 7
-                            option.forms__sort-option.forms__sort-option--selected(value=index selected)= option
-                        else
-                            option.forms__sort-option(value=index)= option
-                |  по  
-                select.forms__sort-select(name="order" + i)
-                    each option, index in orderOptions
-                        option.forms__sort-option(value=index)= option
-        br
-        br
-        input.forms__sort-button(type="submit" value="Сортировать")
+        details.forms__sort-details
+            summary.forms__sort-summary Сортировка
+            form.forms__sort-form
+            - for (var i = 1; i <= 3; i++)
+                + createSortField(i)
+            br
+            br
+            input.forms__sort-button(type="submit" value="Сортировать")
 
 mixin createRatingTable(columns, table)
     table.table-block__table
@@ -96,13 +101,10 @@ mixin createRatingTable(columns, table)
             each river, index in table
                 tr.table-block__body-row
                     td.table-block__cell= index + 1
-                    td.table-block__cell= river.name
-                    td.table-block__cell= river.continent
-                    td.table-block__cell= river.country
-                    td.table-block__cell= river.source
-                    td.table-block__cell= river.lengthKm
-                    td.table-block__cell= river.basinArea
-                    td.table-block__cell= river.discharge
+
+                    // переделанный перебор элементов через each
+                    each value in river
+                        td.table-block__cell= value
 
 
 mixin createRiverCard(imgFile, imgAlt, title, text)
