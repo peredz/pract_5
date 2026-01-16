@@ -1,18 +1,21 @@
-block variables
+include ../components/data.pug
+include ../components/mixin.pug
 
 doctype html
 html(lang="ru")
-
     head
-        title #{title}
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title= siteTitle
+        block head
+    body
+        header.header
+            .header__logo= siteTitle
+            +nav(navItems, activePage)
 
-    body    
-        block header
+        main.main
+            block content
 
-        block nav
-        
-        block content
-
-        block footer
-            footer
-                h4 &copy; Выполнил Умрилов Егор Б9123-09.03.04
+        footer.footer
+            p.footer__text= footerText.year
+            p.footer__text= footerText.author

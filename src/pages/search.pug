@@ -1,0 +1,14 @@
+extends template
+
+block head
+    - var activePage = "Поиск"
+
+block content
+    .search
+        h2.search__title Поиск и анализ музыки
+
+        .search__container
+            +createTable(tableData, tableHead)
+            +graph-section(graphAxisX, graphAxisY)
+            +filter-section(filterFields)
+            +sort-section(sortLevels, sortOptions)

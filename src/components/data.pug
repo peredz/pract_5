@@ -1,586 +1,186 @@
 block variables
-    - 
-        var dictMenu = {'Главная': 'index.html', 
-            'Таблица' : "table.html",  
-            'Информация': "#", 
-            'Об авторе': "#"
+    -
+        var siteTitle = "МУЗЫКА"
+
+        var navItems = {
+            "Главная": "index.html",
+            "Популярное": "popular.html",
+            "Поиск": "search.html",
+            "О сайте": "#"
         }
 
-    - var galleryImages = ['Kongo.jpg', 'Amur.jpg', 'Elba.jpg', 'Banner.png']
-
-    - var KongoFirstList = ['Самая глубокая река мира с каньонами до 230 метров;', 'Единственная река, дважды пересекающая экватор;','Крупнейшие в мире речные водовороты диаметром до 1 км;', 'Древние тропические леса возрастом свыше 60 миллионов лет;','Критическая роль в формировании климата Центральной Африки.']
-
-    - var KongoSecondList = ['Слепые рыбы, развившие эхолокацию;', 'Гигантские тигровые рыбы, способные перекусить крокодила;', 'Древние виды двоякодышащих рыб, живших еще во времена динозавров']
-    
-        -
-            var graphRadioItems = [
-                {type: 'radio', text: 'Континент', name: 'graph_cont'},
-                {type: 'radio', text: 'Страна', name: 'graph_country'},
-                {type: 'radio', text: 'Исток', name: 'graph_source'}
-            ]
-
-        -
-            var graphCheckboxItems = [
-                {type: 'checkbox', text: 'Средняя длина', name: 'graph_length'},
-                {type: 'checkbox', text: 'Средняя площадь бассейна', name: 'graph_square'},
-                {type: 'checkbox', text: 'Средний расход воды', name: 'graph_average'}
-            ]
-
-    - var sortOptions = ['Название', 'Континент', 'Страна', 'Исток', 'Длина', 'Площадь бассейна', 'Средний расход воды', 'Нет']
-    - var orderOptions = ['возрастанию', 'убыванию']
-
-    - var tableColumns = ['Название', 'Континент', 'Страна', 'Исток', 'Длина', 'Площадь бассейна', 'Средний расход воды']
-
-    -
-        var leftRiverCards = [
-                {
-                type: 'card',
-                img: { file: 'Lena.jpg', alt: 'Лена' },
-                title: 'р.Лена',
-                text: 'Это самая длинная река России, чей бассейн полностью находится в пределах страны. Она также считается самой крупной в мире, протекающей в зоне вечной мерзлоты.'
-                },
-                {
-                type: 'card',
-                img: { file: 'Ob.jpg', alt: 'Обь' },
-                title: 'р.Обь',
-                text: 'протяжённость Оби от истока Иртыша составляет 5410 км, однако длина самой Оби — 3650 км. Такие данные делают её второй по протяжённости после Лены.'
-                },
-                {
-                type: 'card',
-                img: { file: 'Volga.jpg', alt: 'Волга' },
-                title: 'р.Волга',
-                text: 'Волга вдохновляла писателей и художников: ей посвящали картины Левитан, Айвазовский и Репин, о ней писали Островский, Салтыков-Щедрин и Гончаров.'
-                },
-                {
-                type: 'card',
-                img: { file: 'Enisey.jpg', alt: 'Енисей' },
-                title: 'р.Енисей',
-                text: 'C древних времён берега реки населяли племена ненцев, селькупов и тунгусов. Они считали её своей кормилицей и местом духовной силы. Позже она стала домом для новых русских переселенцев — казаков и стрельцов, которые образовали первые города в тайге и рядом с бесчисленными притоками реки. По сей день сибиряки называют реку Енисей-батюшка.'
-                }
+        var galleryImages = [
+            { src: "kai_angel_top_img.jfif", alt: "Kai Angel — обложка исполнителя", modifier: "tall" },
+            { src: "haski_top_img.jfif", alt: "Хаски — обложка исполнителя", modifier: "tall" },
+            { src: "heronwater_img.jfif", alt: "Heronwater — фотография исполнителя", modifier: "short" },
+            { src: "MARTINE_ROSE_top_img.jpg", alt: "Martine Rose — обложка альбома", modifier: "medium" },
+            { src: "madkid_top_img.jfif", alt: "MADK1D — фотография исполнителя", modifier: "tall" },
+            { src: "obt.jpg", alt: "OBT — фотография исполнителя", modifier: "tall" }
         ]
 
-    -
-        var middleRiverCards = [
-                {
-                type: 'card',
-                img: { file: 'Amur.jpg', alt: 'Амур' },
-                title: 'р.Амур',
-                text: 'Амур — один из символов Дальнего Востока. Река расположена на территории нашей страны и ещё двух государств — Монголии и Китая. В Поднебесной Амур называют Хэйхе, что означает «чёрная река», или Хэйлунцзян — «река чёрного дракона».'
-                },
-                {
-                type: 'card',
-                img: { file: 'Kolima.jpg', alt: 'Колыма' },
-                title: 'р.Колыма',
-                text: 'Колыма — река в Якутии и Магаданской области. Если бы мультфильм «Дорога на Эльдорадо» создавали в России, его герои непременно отправились бы на Колыму: здесь сосредоточена четверть запасов золотой руды от общего количества на территории нашей страны.'
-                },
-                {
-                type: 'card',
-                img: { file: 'Don.jpg', alt: 'Дон' },
-                title: 'р.Дон',
-                text: 'Могущественный Дон — безмолвный свидетель Куликовской битвы, крупнейшего казацко-крестьянского восстания и гражданской войны.'
-                }
+        var leftCards = [
+            { image: "megatext.jpg", alt: "Обложка альбома МЕГАТЕКСТ", title: "МЕГАТЕКСТ", text: "МЕГАТЕКСТ? zччlzo я на сайте ! РЗТ 2025 GYT (я айсиксван) d Рассказываю: мы с М!O! и kaguya вдохновлялись моментом и самой жиз...", color: "yellow", buttonAlign: "left" },
+            { image: "knightof1000faces.jpg", alt: "Обложка альбома 13 разных масок", title: "13 разных масок", text: "Само название альбома говорит о том, что идея каждого трека — показать нового персонажа, хоть и есть моменты, где темы пересекаются...", color: "pink", buttonAlign: "left" }
         ]
-        
-    -
-        var summaryCard = [
-                {
-                type: 'summary',
-                header: 'Река Волга, Россия',
-                img: { file: 'Volga.jpg', alt: 'Волга' },
-                leftText: 'Крупнейшая река Европы длиной 3530 км. Изгибы реки напоминают летящую птицу.Создание Волжского каскада началось в 1930-х годах и заняло 50 лет. Ежегодно по реке перевозят 50 миллионов тонн грузов. На ее берегах расположены 4 города-миллионника. Для регулирования стока построено 8 гидроэлектростанций.',
-                rightText: 'Особенностью Волги является ее медленное течение - 2-6 км/ч. Вода содержит уникальный состав минералов благодаря известняковым породам бассейна. В отличие от горных рек, Волга имеет равнинный характер. Дельта Волги имеет форму раскрытой ладони, чтобы создать уникальную экосистему. В водах реки водится 70 видов рыб, включая знаменитую волжскую стерлядь.',
-                linkHref: 'index.html',
-                linkText: 'Подробнее»'
-                }
+
+        var rightCards = [
+            { image: "durochka.jpg", alt: "Обложка альбома Дурочка", title: "Детка, ты такая дурочка!", text: "Честно говоря, мне безумно захотелось сделать нечто веселое и беззаботное, так как мне давно этого не хватало. Ещё очень хотелось ...", color: "blue", buttonAlign: "right" },
+            { image: "qtopia.jpeg", alt: "Обложка альбома Qtopia", title: "Слова благодарности", text: "Спасибо вам огромное, что вслушивались и отнеслись к моей работе серьезно. Каждый трек — отдельный сеттинг с определенным событи...", color: "grey", buttonAlign: "right" }
         ]
-        
-    -
-        var rightRiverCards = [
+
+        var artists = [
+            { name: "SALUKI", text: "Несатый Арсений Александрович (родился 5 июля 1997 года в Москве) — российский рэп-исполнитель и саунд-продюсер, основатель лейбла CARNIVAL RECORDS, бывший участник объединения Dead Dynasty.", image: "saluki.jfif", alt: "SALUKI — российский рэпер", layout: "photo-right" },
+            { name: "PHARAOH", columns: [ { text: "Российский рэп-исполнитель. Бывший участник Grindhouse и YungRussia, ныне — лидер творческого объединения Dead Dynasty." }, { text: "Творческое объединение Dead Dynasty, в котором состоит Pharaoh, являлось участником движения YungRussia, созданного музыкантом из Уфы Boulevard Depo." }, { image: "pharaoh2.jfif", alt: "Pharaoh — лидер Dead Dynasty" } ], layout: "three-columns" },
+            { name: "i61", text: "Российский рэп-исполнитель, художник, музыкальный продюсер, основатель объединения Dopeclvb. Известен своими концептуальными альбомами, такими как тетралогия Shelby, а также сотрудничеством с артистами Boulevard Depo и Pharaoh.", image: "i61.jfif", alt: "i61 — российский рэп-исполнитель", layout: "photo-left" }
+        ]
+
+        var popularArtists = [
+            { name: "Kai Angel", bio: "Один из ярчайших представителей нового поколения российского хип-хопа. Известен своим уникальным стилем и экспериментальным подходом к музыке.", image: "kai_angel_top_img.jfif", alt: "Kai Angel — обложка исполнителя", albums: ["Trapped Angel", "Heaven", "9mice"], genre: "Cloud Rap, Emo Rap" },
+            { name: "Хаски", bio: "Дмитрий Кузнецов — российский рэпер, поэт и автор песен. Получил известность благодаря своим социально заостренным текстам и мрачной атмосфере композиций.", image: "haski_top_img.jfif", alt: "Хаски — обложка исполнителя", albums: ["Романтика 17", "Где нас нет", "Пироманьяк"], genre: "Alternative Hip-Hop, Conscious Rap" },
+            { name: "MADK1D", bio: "Молодой и перспективный артист, быстро набирающий популярность в русскоязычном рэп-сообществе. Известен энергичными треками и яркими визуальными образами.", image: "madkid_top_img.jfif", alt: "MADK1D — фотография исполнителя", albums: ["MADWORLD", "NEON DREAMS"], genre: "Trap, Cloud Rap" },
+            { name: "Heronwater", bio: "Экспериментальный артист, совмещающий элементы хип-хопа, электроники и эмбиента. Создает атмосферную музыку с глубоким эмоциональным подтекстом.", image: "heronwater_img.jfif", alt: "Heronwater — фотография исполнителя", albums: ["Aquatic Dreams", "Blue Waves"], genre: "Experimental Hip-Hop, Ambient" }
+        ]
+
+        var footerText = {
+            year: "2025 год разработки",
+            author: "Группа: Б9123-09.03.04 | Захаркин П. А."
+        }
+
+        var tableData = [
+            {position: "1", title: "Шёлк", artist: "Ваня Дмитриенко", duration: "02:26"},
+            {position: "2", title: "Наследство", artist: "ICEGERGERT, SKY RAE", duration: "02:11"},
+            {position: "3", title: "Базовый минимум", artist: "Sabi, MIA BOYKA", duration: "02:15"},
+            {position: "4", title: "Кухни", artist: "Бонд с кнопкой", duration: "02:21"},
+            {position: "5", title: "Пусто", artist: "V $ X V PRiNCE, BOLLO", duration: "03:22"},
+            {position: "6", title: "Настоящая", artist: "Ваня Дмитриенко", duration: "02:23"},
+            {position: "7", title: "10", artist: "Эндшпиль", duration: "02:44"},
+            {position: "8", title: "Malo", artist: "ЕГОР КРИД", duration: "02:15"},
+            {position: "9", title: "Худи", artist: "Джиган, Artik & Asti, NILETTO", duration: "02:47"},
+            {position: "10", title: "овердоз", artist: "тёмный принц", duration: "01:29"},
+            {position: "11", title: "Здравствуй", artist: "MACAN, Три дня дождя", duration: "03:48"},
+            {position: "12", title: "Базовый минимум", artist: "АлСми", duration: "02:33"},
+            {position: "13", title: "Матушка", artist: "Татьяна Куртукова", duration: "02:53"},
+            {position: "14", title: "С неба", artist: "ELMAN, TRIDA", duration: "03:09"},
+            {position: "15", title: "AGENT-PROVOCATEUR", artist: "NEWLIGHTCHILD", duration: "01:43"},
+            {position: "16", title: "Поезда", artist: "Женя Трофимов, Комната культуры", duration: "03:00"},
+            {position: "17", title: "MARTINE ROSE", artist: "madk1d, greyrock, tewiq", duration: "03:07"},
+            {position: "18", title: "Иордан", artist: "MONA", duration: "02:06"},
+            {position: "19", title: "Пожары", artist: "XOLIDAYBOY", duration: "03:18"},
+            {position: "20", title: "Homay", artist: "AY YOLA", duration: "04:05"},
+            {position: "21", title: "Асфальт", artist: "Jakone, Kiliana", duration: "02:51"},
             {
-            type: 'card',
-            img: { file: 'Indigirka.jpg', alt: 'Индигирка' },
-            title: 'р.Индигирка',
-            text: 'От истоков до устья Индигирка протекает по территории Республики Саха. Она считается самой холодной на планете. Зимой температура воздуха здесь опускается до -50 °C, абсолютный минимум — -67,7 °С. Даже летом лёд с реки не всегда сходит полностью (на широте вечной мерзлоты).'
+                position: "22",
+                title: "Пусть Бог будет рядом с твоими планами",
+                artist: "MACAN, Баста",
+                duration: "03:17"
+            },
+            {position: "23", title: "Фонари", artist: "Город 312", duration: "02:55"},
+            {position: "24", title: "Jet", artist: "MACAN, YASMI", duration: "02:00"},
+            {position: "25", title: "Вишнёвый", artist: "Ваня Дмитриенко", duration: "02:22"},
+            {position: "26", title: "2 Goyard", artist: "FRIENDLY THUG 52 NGG", duration: "01:51"},
+            {position: "27", title: "Запрещаю забывать", artist: "MACAN, SALUKI", duration: "02:37"},
+            {position: "28", title: "вклубе", artist: "тёмный принц", duration: "01:40"},
+            {position: "29", title: "Fake ID", artist: "kizaru, ICEGERGERT", duration: "03:50"},
+            {position: "30", title: "ROMANTIC", artist: "SQWOZ BAB", duration: "02:36"},
+            {position: "31", title: "ты говорила каждый раз", artist: "tapeghost", duration: "02:11"},
+            {position: "32", title: "так по***", artist: "madk1d", duration: "01:48"},
+            {position: "33", title: "ты че обиделась", artist: "madk1d, тёмный принц", duration: "01:30"},
+            {position: "34", title: "ангел-хранитель", artist: "я про рок", duration: "02:53"},
+            {position: "35", title: "I Got Love", artist: "Miyagi & Эндшпиль, Рем Дигга", duration: "04:37"},
+            {position: "36", title: "Неужели это все любовь", artist: "MACAN, NAVAI", duration: "02:37"},
+            {position: "37", title: "Привет", artist: "Женя Трофимов, Комната культуры", duration: "03:36"},
+            {position: "38", title: "Одного", artist: "Татьяна Куртукова", duration: "03:13"},
+            {position: "39", title: "Кукла колдуна", artist: "Король и Шут", duration: "03:24"},
+            {position: "40", title: "Либералы", artist: "ICEGERGERT", duration: "02:11"},
+            {position: "41", title: "Montagem Rugada", artist: "Sayfalse, cape, JXNDRO", duration: "01:32"},
+            {position: "42", title: "Есенин", artist: "NAVAI, MONA", duration: "02:51"},
+            {position: "43", title: "Самолеты", artist: "Женя Трофимов", duration: "02:54"},
+            {position: "44", title: "Валькирия", artist: "BEARWOLF", duration: "02:43"},
+            {position: "45", title: "не попался", artist: "dabbackwood", duration: "01:39"},
+            {position: "46", title: "Давай сконнектимся", artist: "T-Fest", duration: "03:27"},
+            {position: "47", title: "Casino", artist: "ICEGERGERT", duration: "01:57"},
+            {position: "48", title: "цветы", artist: "тёмный принц", duration: "01:38"},
+            {position: "49", title: "No Gletcher Gang 2", artist: "FRIENDLY THUG 52 NGG", duration: "01:56"},
+            {position: "50", title: "Hoodtrapstar", artist: "ICEGERGERT", duration: "02:08"},
+        ]
+
+        var populatTracks = [
+        {title: 'Платина,', artist: 'PLOHOYPAREN'},
+        {title: 'Филки', artist: 'санкт - 3 октября'},
+        {title: 'масло черного тмина'},
+        {title: 'würger', artist: 'санкт - 3 октября'},
+        {title: 'madkid, greyrock, tewig'},
+        {title: 'NARTINE ROSE', artist: 'санкт - 3 октября'},
+        {title: 'FORTUNA 812 ФЛОРД'}]
+
+        var graphAxisX = [
+                    {value: 'artist', label: 'Исполнитель', id: 'x-artist'},
+                    {value: 'genre', label: 'Жанр', id: 'x-genre'}
+                ]
+
+        var graphAxisY = [
+                    {value: 'plays', label: 'Количество прослушиваний', id: 'y-plays'},
+                    {value: 'duration', label: 'Длительность (секунды)', id: 'y-duration'}
+                ]
+
+        var filterFields = [
+                    {label: 'Название трека', name: 'track', id: 'filter-track', type: 'text'},
+                    {label: 'Исполнитель', name: 'artist', id: 'filter-artist', type: 'text'},
+                    {label: 'Жанр', name: 'genre', id: 'filter-genre', type: 'text'},
+                    {
+                        label: 'Громкость',
+                        type: 'range',
+                        name1: 'loudness_min',
+                        name2: 'loudness_max',
+                        id1: 'filter-loudness-min',
+                        id2: 'filter-loudness-max'
+                    },
+                    {
+                        label: 'Длительность',
+                        type: 'range',
+                        name1: 'duration_min',
+                        name2: 'duration_max',
+                        id1: 'filter-duration-min',
+                        id2: 'filter-duration-max',
+                        min: 0,
+                        max: 10000
+                    }
+                ]
+
+        var sortOptions = [
+                    {value: 'none', text: '— Не выбрано —'},
+                    {value: 'artist', text: 'Исполнитель'},
+                    {value: 'track', text: 'Название'},
+                    {value: 'duration', text: 'Длительность'},
+                    {value: 'loudness', text: 'Громкость'}
+                ]
+
+        var sortLevels = [
+            {
+                label: 'Первый уровень',
+                name: 'first',
+                id: 'sort-first',
+                descId: 'sort-first-desc',
+                descName: 'first_desc'
             },
             {
-            type: 'card',
-            img: { file: 'Huanhe.jpg', alt: 'Хуанхэ' },
-            title: 'р.Хуанхэ',
-            text: 'река в Китае, одна из крупнейших по протяжённости рек Азии. Бассейн Хуанхэ считается местом формирования и становления китайского этноса наравне с Янцзы.'
+                label: 'Второй уровень',
+                name: 'second',
+                id: 'sort-second',
+                descId: 'sort-second-desc',
+                descName: 'second_desc'
             },
             {
-            type: 'card',
-            img: { file: 'Severnaya_Dvina.jpg', alt: 'Северная Двина' },
-            title: 'р.Северная Двина',
-            text: 'Северная Двина — крупная судоходная река (по ней часто сплавляют лес), которая расположена в Вологодской и Архангельской областях. Своё начало берёт в месте слияния рек Сухоны и Юга. Как раз поэтому она и получила своё название: на языке племён балтов «двина» означает «двойная река».'
-            },
-            {
-            type: 'card',
-            img: { file: 'Hatanga.jpg', alt: 'Хатанга' },
-            title: 'р.Хатанга',
-            text: 'Хатанга протекает по Таймырскому Долгано-Ненецкому району Красноярского края. Водоём образован слиянием рек Хеты и Котуя, впадает в Хатангский залив моря Лаптевых.'
+                label: 'Третий уровень',
+                name: 'third',
+                id: 'sort-third',
+                descId: 'sort-third-desc',
+                descName: 'third_desc'
             }
         ]
 
-    - 
-        var rivers = [
-            {
-                name: 'Нил',
-                continent: 'Африка',
-                country: 'Египет, Судан',
-                source: 'Озеро Виктория',
-                lengthKm: 6650,
-                basinArea: 3255,
-                discharge: 2830
-            },
-            {
-                name: 'Амазонка',
-                continent: 'Южная Америка',
-                country: 'Бразилия, Перу',
-                source: 'Андах',
-                lengthKm: 6400,
-                basinArea: 6915,
-                discharge: 209000
-            },
-            {
-                name: 'Янцзы',
-                continent: 'Азия',
-                country: 'Китай',
-                source: 'Тибетское нагорье',
-                lengthKm: 6300,
-                basinArea: 1800,
-                discharge: 31900
-            },
-            {
-                name: 'Миссисипи',
-                continent: 'Северная Америка',
-                country: 'США',
-                source: 'Озеро Айтаска',
-                lengthKm: 6275,
-                basinArea: 2980,
-                discharge: 16200
-            },
-            {
-                name: 'Енисей',
-                continent: 'Азия',
-                country: 'Россия',
-                source: 'Саяны',
-                lengthKm: 5539,
-                basinArea: 2580,
-                discharge: 19600
-            },
-            {
-                name: 'Хуанхэ',
-                continent: 'Азия',
-                country: 'Китай',
-                source: 'Тибетское нагорье',
-                lengthKm: 5464,
-                basinArea: 752,
-                discharge: 2571
-            },
-            {
-                name: 'Обь',
-                continent: 'Азия',
-                country: 'Россия',
-                source: 'Алтай',
-                lengthKm: 5410,
-                basinArea: 2990,
-                discharge: 12700
-            },
-            {
-                name: 'Парана',
-                continent: 'Южная Америка',
-                country: 'Бразилия, Аргентина',
-                source: 'Бразильское нагорье',
-                lengthKm: 4880,
-                basinArea: 2583,
-                discharge: 17500
-            },
-            {
-                name: 'Конго',
-                continent: 'Африка',
-                country: 'ДР Конго',
-                source: 'плато Катанга',
-                lengthKm: 4700,
-                basinArea: 4014,
-                discharge: 41200
-            },
-            {
-                name: 'Амур',
-                continent: 'Азия',
-                country: 'Россия, Китай',
-                source: 'Хэнтэй',
-                lengthKm: 4444,
-                basinArea: 1855,
-                discharge: 10800
-            },
-            {
-                name: 'Лена',
-                continent: 'Азия',
-                country: 'Россия',
-                source: 'Байкальский хребет',
-                lengthKm: 4400,
-                basinArea: 2490,
-                discharge: 16300
-            },
-            {
-                name: 'Меконг',
-                continent: 'Азия',
-                country: 'Вьетнам, Камбоджа',
-                source: 'Тибетское нагорье',
-                lengthKm: 4350,
-                basinArea: 810,
-                discharge: 16000
-            },
-            {
-                name: 'Нигер',
-                continent: 'Африка',
-                country: 'Нигерия',
-                source: 'Гвинейское нагорье',
-                lengthKm: 4180,
-                basinArea: 2092,
-                discharge: 5589
-            },
-            {
-                name: 'Муррей',
-                continent: 'Австралия',
-                country: 'Австралия',
-                source: 'Австралийские Альпы',
-                lengthKm: 3750,
-                basinArea: 1061,
-                discharge: 767
-            },
-            {
-                name: 'Волга',
-                continent: 'Европа',
-                country: 'Россия',
-                source: 'Валдайская возвышенность',
-                lengthKm: 3530,
-                basinArea: 1360,
-                discharge: 8060
-            },
-            {
-                name: 'Юкон',
-                continent: 'Северная Америка',
-                country: 'США, Канада',
-                source: 'Атлин',
-                lengthKm: 3185,
-                basinArea: 832,
-                discharge: 6210
-            },
-            {
-                name: 'Индигирка',
-                continent: 'Азия',
-                country: 'Россия',
-                source: 'Халканский хребет',
-                lengthKm: 1726,
-                basinArea: 360,
-                discharge: 1570
-            },
-            {
-                name: 'Святого Лаврентия',
-                continent: 'Северная Америка',
-                country: 'Канада',
-                source: 'Озеро Онтарио',
-                lengthKm: 3058,
-                basinArea: 1344,
-                discharge: 10100
-            },
-            {
-                name: 'Рио-Гранде',
-                continent: 'Северная Америка',
-                country: 'США, Мексика',
-                source: 'Сан-Хуан',
-                lengthKm: 3057,
-                basinArea: 570,
-                discharge: 85
-            },
-            {
-                name: 'Брахмапутра',
-                continent: 'Азия',
-                country: 'Индия, Бангладеш',
-                source: 'Гималаи',
-                lengthKm: 2900,
-                basinArea: 651,
-                discharge: 19300
-            },
-            {
-                name: 'Дунай',
-                continent: 'Европа',
-                country: 'Германия, Австрия',
-                source: 'Шварцвальд',
-                lengthKm: 2860,
-                basinArea: 817,
-                discharge: 6700
-            },
-            {
-                name: 'Ганг',
-                continent: 'Азия',
-                country: 'Индия',
-                source: 'Гималаи',
-                lengthKm: 2700,
-                basinArea: 1080,
-                discharge: 12000
-            },
-            {
-                name: 'Замбези',
-                continent: 'Африка',
-                country: 'Замбия, Мозамбик',
-                source: 'Замбия',
-                lengthKm: 2574,
-                basinArea: 1390,
-                discharge: 3400
-            },
-            {
-                name: 'Урал',
-                continent: 'Европа/Азия',
-                country: 'Россия, Казахстан',
-                source: 'Уральские горы',
-                lengthKm: 2428,
-                basinArea: 237,
-                discharge: 297
-            },
-            {
-                name: 'Арагуая',
-                continent: 'Южная Америка',
-                country: 'Бразилия',
-                source: 'Бразильское нагорье',
-                lengthKm: 2627,
-                basinArea: 358,
-                discharge: 6174
-            },
-            {
-                name: 'Колорадо',
-                continent: 'Северная Америка',
-                country: 'США',
-                source: 'Скалистые горы',
-                lengthKm: 2333,
-                basinArea: 637,
-                discharge: 620
-            },
-            {
-                name: 'Днепр',
-                continent: 'Европа',
-                country: 'Россия, Беларусь, Украина',
-                source: 'Валдайская возвышенность',
-                lengthKm: 2201,
-                basinArea: 504,
-                discharge: 1670
-            },
-            {
-                name: 'Оранжевая',
-                continent: 'Африка',
-                country: 'ЮАР, Намибия',
-                source: 'Драконовы горы',
-                lengthKm: 2200,
-                basinArea: 973,
-                discharge: 365
-            },
-            {
-                name: 'Сырдарья',
-                continent: 'Азия',
-                country: 'Казахстан, Узбекистан',
-                source: 'Тянь-Шань',
-                lengthKm: 2212,
-                basinArea: 219,
-                discharge: 446
-            },
-            {
-                name: 'Саскачеван',
-                continent: 'Северная Америка',
-                country: 'Канада',
-                source: 'Скалистые горы',
-                lengthKm: 1939,
-                basinArea: 334,
-                discharge: 700
-            },
-            {
-                name: 'Снейк',
-                continent: 'Северная Америка',
-                country: 'США',
-                source: 'Скалистые горы',
-                lengthKm: 1735,
-                basinArea: 279,
-                discharge: 1390
-            },
-            {
-                name: 'Сенегал',
-                continent: 'Африка',
-                country: 'Сенегал, Мавритания',
-                source: 'Гвинея',
-                lengthKm: 1641,
-                basinArea: 419,
-                discharge: 640
-            },
-            {
-                name: 'Руфиджи',
-                continent: 'Африка',
-                country: 'Танзания',
-                source: 'горы Кипенгере',
-                lengthKm: 600,
-                basinArea: 178,
-                discharge: 900
-            },
-            {
-                name: 'Окаванго',
-                continent: 'Африка',
-                country: 'Ботсвана, Намибия',
-                source: 'Ангола',
-                lengthKm: 1600,
-                basinArea: 530,
-                discharge: 475
-            },
-            {
-                name: 'Тахо',
-                continent: 'Европа',
-                country: 'Испания, Португалия',
-                source: 'Иберийские горы',
-                lengthKm: 1007,
-                basinArea: 81,
-                discharge: 444
-            },
-            {
-                name: 'Мэри',
-                continent: 'Австралия',
-                country: 'Австралия',
-                source: 'Восточное нагорье',
-                lengthKm: 520,
-                basinArea: 8,
-                discharge: 90
-            },
-            {
-                name: 'Фрейзер',
-                continent: 'Северная Америка',
-                country: 'Канада',
-                source: 'Скалистые горы',
-                lengthKm: 1375,
-                basinArea: 233,
-                discharge: 3475
-            },
-            {
-                name: 'Кускоквим',
-                continent: 'Северная Америка',
-                country: 'США',
-                source: 'Аляска',
-                lengthKm: 1165,
-                basinArea: 120,
-                discharge: 1900
-            },
-            {
-                name: 'Магдалена',
-                continent: 'Южная Америка',
-                country: 'Колумбия',
-                source: 'Анды',
-                lengthKm: 1550,
-                basinArea: 260,
-                discharge: 7200
-            },
-            {
-                name: 'Хань',
-                continent: 'Азия',
-                country: 'Китай',
-                source: 'Циньлин',
-                lengthKm: 1532,
-                basinArea: 175,
-                discharge: 2148
-            },
-            {
-                name: 'Лиард',
-                continent: 'Северная Америка',
-                country: 'Канада',
-                source: 'горы Пелли',
-                lengthKm: 1115,
-                basinArea: 277,
-                discharge: 2400
-            },
-            {
-                name: 'Нева',
-                continent: 'Европа',
-                country: 'Россия',
-                source: 'Ладожское озеро',
-                lengthKm: 74,
-                basinArea: 281,
-                discharge: 2500
-            },
-            {
-                name: 'Темза',
-                continent: 'Европа',
-                country: 'Великобритания',
-                source: 'Котсуолдс',
-                lengthKm: 346,
-                basinArea: 12.9,
-                discharge: 65.8
-            },
-            {
-                name: 'Сена',
-                continent: 'Европа',
-                country: 'Франция',
-                source: 'плато Лангр',
-                lengthKm: 776,
-                basinArea: 79,
-                discharge: 500
-            },
-            {
-                name: 'Рейн',
-                continent: 'Европа',
-                country: 'Германия, Швейцария',
-                source: 'Альпы',
-                lengthKm: 1230,
-                basinArea: 185,
-                discharge: 2300
-            },
-            {
-                name: 'Эльба',
-                continent: 'Европа',
-                country: 'Германия, Чехия',
-                source: 'Крконоше',
-                lengthKm: 1165,
-                basinArea: 148,
-                discharge: 711
-            },
-            {
-                name: 'Одер',
-                continent: 'Европа',
-                country: 'Польша, Германия',
-                source: 'Одерские горы',
-                lengthKm: 854,
-                basinArea: 119,
-                discharge: 540
-            },
-            {
-                name: 'Висла',
-                continent: 'Европа',
-                country: 'Польша',
-                source: 'Бескиды',
-                lengthKm: 1047,
-                basinArea: 194,
-                discharge: 1080
-            },
-            {
-                name: 'По',
-                continent: 'Европа',
-                country: 'Италия',
-                source: 'Котские Альпы',
-                lengthKm: 652,
-                basinArea: 71,
-                discharge: 1540
-            },
-            {
-                name: 'Тибр',
-                continent: 'Европа',
-                country: 'Италия',
-                source: 'Апеннины',
-                lengthKm: 405,
-                basinArea: 17.4,
-                discharge: 239
-            },
-            {
-                name: 'Луара',
-                continent: 'Европа',
-                country: 'Франция',
-                source: 'Севенны',
-                lengthKm: 1012,
-                basinArea: 117,
-                discharge: 835
-            }
-        ];
+        var tableHead = [
+            'track_name',
+            'track_artist',
+            'playlist_genre',
+            'duration s']

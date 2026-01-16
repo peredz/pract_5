@@ -1,31 +1,26 @@
 extends template
 
-block variables
-  - var title = 'Реки мира'
-  include ../components/mixin.pug
-  include ../components/data.pug
-
-block nav
-  .menu 
-    +createMenu(dictMenu, 'Главная')
-
-  .search
-    p.search__title= title
-    .search__controls
-      input.search__input(type="text", id="search", name="search", placeholder="Поиск по сайту")
-      input.search__button(type="submit", value="Найти", id="button")
+block head
+  - var activePage = "Главная"
+  - var pageTitle = "Главная страница"
 
 block content
-  .gallery
-    +createGallery(galleryImages)
-  
-  .main
-    .main__column-block.main__column-block--left
-      +createCardColumn(leftRiverCards)
+  +gallery(galleryImages)
 
-    .main__middle-block
-      +createCardColumn(middleRiverCards)
-      +createSummaryCard(summaryCard)
+  .content
+    .content__column.content__column--side
+      each cardData in leftCards
+        +card(cardData)
 
-    .main__column-block.main__column-block--right
-      +createCardColumn(rightRiverCards)
+    .content__column.content__column--center
+      each artist in artists
+        if artist.layout === "photo-right"
+          +artistPhotoRight(artist)
+        else if artist.layout === "three-columns"
+          +artistThreeColumns(artist)
+        else if artist.layout === "photo-left"
+          +artistPhotoLeft(artist)
+
+    .content__column.content__column--side
+      each cardData in rightCards
+        +card(cardData)

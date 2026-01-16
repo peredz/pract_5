@@ -1,129 +1,190 @@
-mixin createMenu(menu, active)
-    each value, key in menu
-        if active == key
-            a.menu__link.menu__link--active(href= value)= key
-        else
-            a.menu__link(href= value)= key
+mixin nav(items, activePage)
+    nav.nav
+        each url, title in items
+            if title === activePage
+                a.nav__item.nav__item--active(href=url)= title
+            else
+                a.nav__item(href=url)= title
 
-mixin createInfoMenu(menu, active)
-    each value, key in menu
-        if key == 'Информация'
-            a.menu__link.menu__link--active(href= value)= active
-        else
-            a.menu__link(href= value)= key
+mixin gallery(images)
+    .gallery
+         each item in images
+            .gallery__item(class=`gallery__item--${item.modifier}`)
+                .gallery__photo
+                    if item.src === 'kai_angel_top_img.jfif'
+                        a(href='kai_angel.html')
+                            img.gallery__image(src=require(`../images/${item.src}`), alt=item.alt)
+                    else
+                        img.gallery__image(src=require(`../images/${item.src}`), alt=item.alt)
 
-mixin createGallery(images)
-    each pict in images
-        if pict == 'Kongo.jpg'
-            .gallery__img--big
-                a.gallery__link(href='Kongo.html')
-                    img.gallery__img(src= require("../images/" + pict))
-        else if pict == 'Banner.png'
-            .gallery__img--bottom
-                img.gallery__img(src= require("../images/" + pict))
-        else if pict == 'Amur.jpg'
-            .gallery__img--small-top
-                img.gallery__img(src= require("../images/" + pict))
-        else
-            .gallery__img--small-bottom
-                img.gallery__img(src= require("../images/" + pict))
+mixin card(data)
+    .card(class=[`card--${data.color}`, `card--button-${data.buttonAlign}`])
+        .card__photo
+            img.card__image(src=require(`../images/${data.image}`), alt=data.alt)
+        .card__title= data.title
+        .card__text= data.text
+        button.card__button Подробнее »
 
-mixin createList(items, type)
-  if type === 'ol'
-    ol.content__list
-      each item in items
-        li.content__item= item
-  else
-    ul.content__list
-      each item in items
-        li.content__item= item
+mixin artistPhotoRight(data)
+    .artist.artist--photo-right
+        .artist__content
+            h3.artist__title= data.name
+            p.artist__text= data.text
+            a.artist__link(href="#") Подробнее »
+        .artist__photo
+            img.artist__image(src=require(`../images/${data.image}`), alt=data.alt)
+
+mixin artistPhotoLeft(data)
+    .artist.artist--photo-left
+        .artist__photo
+            img.artist__image(src=require(`../images/${data.image}`), alt=data.alt)
+        .artist__content
+            h3.artist__title= data.name
+            p.artist__text= data.text
+            a.artist__link(href="#") Подробнее »
+
+mixin artistThreeColumns(data)
+    .artist.artist--three-columns
+        h3.artist__title.artist__title--centered= data.name
+        .artist__columns
+            each column in data.columns
+                .artist__column
+                    if column.text
+                        .artist__text= column.text
+                        if column === data.columns[1]
+                            a.artist__link(href="#") Подробнее »
+                    else if column.image
+                        .artist__photo
+                            img.artist__image(src=require(`../images/${column.image}`), alt=column.alt)
+
+mixin popularArtistCard(artist)
+    .popular-card
+        .popular-card__photo
+            img.popular-card__image(src=require(`../images/${artist.image}`), alt=artist.alt)
+        .popular-card__content
+            h3.popular-card__title= artist.name
+            .popular-card__genre= artist.genre
+            p.popular-card__bio= artist.bio
+            .popular-card__albums
+                strong Альбомы:
+                = artist.albums.join(", ")
+            a.popular-card__link(href="#") Подробнее »
 
 
-mixin createGrafForm(radioList, checkList)
-  .forms__graf
-    details.forms__graf-details
-      summary.forms__graf-summary График
+mixin createTable(tracksData, tableHeadData)
+    table
+        for name in tableHeadData
+            th=name
+        each item in tracksData
+            tr
+            for key in Object.keys(item)
+                td=item[key]
 
-      form.forms__graf-form 
-        p.forms__category-name Значение по оси OX
-        each item in radioList
-            input.forms__graf-input.forms__graf-input--radio(type="radio", name="graf", id= item.name )
-            label.forms__graf-label(for= item.name) #{item.text}
+
+
+mixin graph-section(axisX, axisY)
+    details.details.details--graph#details-graph
+        summary.details__summary График
+        form.form.form--graph#form-graph
+            fieldset.form__fieldset#fieldset-x
+                legend.form__legend По оси X
+                each option in axisX
+                    label.form__label(for=option.id)
+                        input.form__radio(
+                            type="radio"
+                            name="x"
+                            id=option.id
+                            value=option.value
+                        )
+                        |  #{option.label}
+                    br
+
+            fieldset.form__fieldset#fieldset-y
+                legend.form__legend По оси Y
+                each option in axisY
+                    label.form__label(for=option.id)
+                        input.form__radio(
+                            type="radio"
+                            name="y"
+                            id=option.id
+                            value=option.value
+                        )
+                        |  #{option.label}
+                    br
+
+            p.form__actions
+                input.form__submit(
+                    type="submit"
+                    id="btn-graph"
+                    value="Построить"
+                )
+
+mixin filter-section(fields)
+    details.details.details--filter#details-filter
+        summary.details__summary Фильтр
+        form.form.form--filter#form-filter
+            each field in fields
+                p.form__field
+                    if field.type === 'text'
+                        label.form__label(for=field.id)= field.label + ': '
+                        input.form__input(
+                            type="text"
+                            id=field.id
+                            name=field.name
+                        )
+                    else if field.type === 'range'
+                        label.form__label(for=field.id1)= field.label + ': от '
+                        input.form__input.form__input--range(
+                            type="number"
+                            id=field.id1
+                            name=field.name1
+                            min=field.min
+                            max=field.max
+                        )
+                        label.form__label(for=field.id2)= ' до '
+                        input.form__input.form__input--range(
+                            type="number"
+                            id=field.id2
+                            name=field.name2
+                            min=field.min
+                            max=field.max
+                        )
+
+            p.form__actions
+                input.form__submit(
+                    type="submit"
+                    id="btn-filter"
+                    value="Найти"
+                )
+
+
+mixin sort-section(levels, options)
+    details.details.details--sort#details-sort
+        summary.details__summary Сортировка
+        form.form.form--sort#form-sort
+            each level in levels
+                p.form__field
+                    label.form__label(for=level.id)= level.label + ':'
+                    select.form__select(name=level.name id=level.id)
+                        each option in options
+                            option(value=option.value)= option.text
+                    label.form__label(for=level.descId)= ' По убыванию? '
+                    input.form__checkbox(
+                        type="checkbox"
+                        id=level.descId
+                        name=level.descName
+                    )
+
+            p.form__actions
+                input.form__submit(
+                    type="submit"
+                    id="btn-sort"
+                    value="Отсортировать"
+                )
+
+
+mixin createTrackList(trackList)
+    ul
+        for item in trackList
+            il=item.title+" " + item.artist
             br
-      br
-
-      form.forms__graf-form 
-        p.forms__category-name Значение по оси OY
-        each item in checkList
-            input.forms__graf-input.forms__graf-input--checkbox(type="checkbox", name= "graph", id= item.name)
-            label.forms__graf-label(for= item.name) #{item.text}
-            br
-
-      br
-
-      input.forms__graf-button(type= "submit" value= "Построить")
-
-// Отдельный миксин для создания поля сортировки
-mixin createSortField(i)
-    p.forms__sort-paragraph
-    label.forms__sort-label #{i}. 
-        select.forms__sort-select(name="sort" + i)
-            each option, index in sortOptions
-                if index === 7
-                    option.forms__sort-option.forms__sort-option--selected(value=index selected)= option
-                else
-                    option.forms__sort-option(value=index)= option
-        |  по  
-        select.forms__sort-select(name="order" + i)
-            each option, index in orderOptions
-                option.forms__sort-option(value=index)= option
-
-
-mixin createSortForm()
-    .forms__sort
-        details.forms__sort-details
-            summary.forms__sort-summary Сортировка
-            form.forms__sort-form
-            - for (var i = 1; i <= 3; i++)
-                + createSortField(i)
-            br
-            br
-            input.forms__sort-button(type="submit" value="Сортировать")
-
-mixin createRatingTable(columns, table)
-    table.table-block__table
-        thead.table-block__header
-            tr.table-block__header-row
-                th.table-block__category №
-                each header in columns
-                    th.table-block__category= header
-        tbody.table-block__body
-            each river, index in table
-                tr.table-block__body-row
-                    td.table-block__cell= index + 1
-
-                    // переделанный перебор элементов через each
-                    each value in river
-                        td.table-block__cell= value
-
-
-mixin createRiverCard(imgFile, imgAlt, title, text)
-    .main__card
-        img.main__card-img(src= require("../images/" + imgFile) alt= imgAlt)
-        p.main__card-text.main__card-text--title= title
-        p.main__card-text= text
-
-
-mixin createCardColumn(cards)
-    each card in cards
-        +createRiverCard(card.img.file, card.img.alt, card.title, card.text)
-
-mixin createSummaryCard(summary)
-    .main__summary-card
-        each item in summary
-            h2.main__summary-header= item.header
-            p.main__summary-text.main__summary-text--left= item.leftText
-            img.main__summary-img(src= require("../images/" + item.img.file) alt= item.img.alt)
-            p.main__summary-text.main__summary-text--right= item.rightText
-                br
-                a.main__summary-link(href= item.linkHref)= item.linkText
